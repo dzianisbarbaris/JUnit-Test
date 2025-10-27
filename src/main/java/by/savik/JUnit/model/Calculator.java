@@ -26,4 +26,8 @@ public class Calculator {
     public boolean isOdd(int a){
         return a % 2 == 0;
     }
+
+    public int power(int a, int b){
+        return (int) Math.pow(a, b);
+    }
 }

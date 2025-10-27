@@ -4,6 +4,9 @@ import by.savik.JUnit.model.Calculator;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -24,7 +27,7 @@ class JUnitTestApplicationTests {
 
     @Test
     @DisplayName("Проверка сложения")
-    //@Disabled - отключает тест
+        //@Disabled - отключает тест
     void testAdd() {
         Calculator calculator = new Calculator();
         int result = calculator.add(2, 3);
@@ -71,8 +74,32 @@ class JUnitTestApplicationTests {
     @DisplayName("Проверяем что число чётное")
     void testOdd() {
         assertTrue(calculator.isOdd(6));
-        assertFalse(calculator.isOdd(5));
+        assertFalse(calculator.isOdd(-7));
         assertTrue(calculator.isOdd(0));
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {2, 4, 6, 8, 10})
+    @DisplayName("Проверка чётных чисел списком")
+    void testOdd2(int num){
+        assertTrue(calculator.isOdd(num));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "3, 4, 12",
+            "2, 8, 16",
+            "3, -5, -15"
+    })
+    @DisplayName("Проверка умножения списком")
+    void testMultiply2(int a, int b, int expected){
+        assertEquals(expected, calculator.multiply(a, b));
+    }
+
+    @Test
+    @DisplayName("Проверка возведения в степень")
+    void testPower(){
+        assertEquals(4, calculator.power(2, 2));
     }
 
 
